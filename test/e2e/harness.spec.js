@@ -20,6 +20,22 @@ function isLocalRequest(rawUrl) {
   return url.hostname === '127.0.0.1' || url.hostname === 'localhost';
 }
 
+function parseMapHash(hash) {
+  const value = new URLSearchParams(hash.replace(/^#/, '')).get('map');
+
+  if (!value) {
+    return null;
+  }
+
+  const [zoom, lat, lng] = value.split('/').slice(0, 3).map(Number);
+
+  if ([zoom, lat, lng].some((value) => !Number.isFinite(value))) {
+    return null;
+  }
+
+  return { zoom, lat, lng };
+}
+
 test('renders the offline basemap harness', async ({ page }, testInfo) => {
   const consoleErrors = [];
   const pageErrors = [];
@@ -113,4 +129,70 @@ test('renders the offline basemap harness', async ({ page }, testInfo) => {
       },
     )
     .toBeGreaterThan(0);
+});
+
+test('seeds the camera from a deep link and writes the hash back after moving', async ({
+  page,
+}) => {
+  await page.goto('/#map=13/51.2/-115.4');
+
+  await expect(page.locator('body')).toHaveAttribute('data-map-ready', 'true', {
+    timeout: 30000,
+  });
+
+  await page.locator('canvas.maplibregl-canvas').hover();
+  await page.mouse.wheel(0, -300);
+
+  await expect
+    .poll(
+      async () => {
+        const camera = parseMapHash(await page.evaluate(() => window.location.hash));
+        return camera?.zoom ?? 0;
+      },
+      {
+        message: 'expected the hash to reflect a zoomed-in camera',
+        timeout: 10000,
+      },
+    )
+    .toBeGreaterThan(13);
+
+  const camera = parseMapHash(await page.evaluate(() => window.location.hash));
+
+  expect(camera).not.toBeNull();
+  expect(Math.abs(camera.lat - 51.2)).toBeLessThan(0.05);
+  expect(Math.abs(camera.lng - -115.4)).toBeLessThan(0.05);
+});
+
+test('moves the camera when the hash changes at runtime', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('body')).toHaveAttribute('data-map-ready', 'true', {
+    timeout: 30000,
+  });
+
+  await page.evaluate(() => {
+    window.location.hash = '#map=10/50.9/-114.9';
+  });
+
+  await expect
+    .poll(
+      async () => {
+        const camera = parseMapHash(await page.evaluate(() => window.location.hash));
+
+        if (!camera) {
+          return false;
+        }
+
+        return (
+          Math.abs(camera.zoom - 10) < 0.05 &&
+          Math.abs(camera.lat - 50.9) < 0.05 &&
+          Math.abs(camera.lng - -114.9) < 0.05
+        );
+      },
+      {
+        message: 'expected the camera to jump to and write back the new hash',
+        timeout: 10000,
+      },
+    )
+    .toBe(true);
 });

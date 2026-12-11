@@ -223,7 +223,8 @@ async function start() {
     style,
     center: [-115.35, 51.15],
     zoom: 12,
-    maxZoom: 16,
+    hash: 'map',
+    maxZoom: 18,
     attributionControl: true,
   });
 
