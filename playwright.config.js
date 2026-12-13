@@ -21,7 +21,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `PORT=${TILE_SERVER_PORT} CONFIG_PATH=test/fixtures/harness-layers.json npm run start`,
+      command: `node test/helpers/e2e-fixture.mjs && PORT=${TILE_SERVER_PORT} CONFIG_PATH=test/fixtures/harness-layers.json npm run start`,
       url: `${TILE_SERVER_URL}/health`,
       reuseExistingServer: !process.env.CI,
       timeout: 30000,

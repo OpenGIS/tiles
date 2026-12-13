@@ -174,15 +174,16 @@ all three sources from `test/fixtures/alberta-canmore.osm.pbf` into `tmp/build` 
 manifests and sample tiles. It needs Java 21+, osmium and the pmtiles CLI. `npm test` excludes the
 end-to-end build suite and covers the build modules with injected command and fetch implementations.
 
-Fixtures live in `test/fixtures/`: a small POI archive with recorded SHA-256 and provenance, a
-committed 3×3 Canmore DEM block with per-tile checksums, and the Alberta Canmore build fixture (bbox
-`-115.65,50.95,-115.05,51.35`). Unit and integration tests bind ephemeral ports; temporary archives go
-under the gitignored `tmp/` directory.
+Fixtures live in `test/fixtures/`: a Canmore POI archive rebuilt from the Alberta Canmore extract with
+recorded SHA-256, bounds and known tiles; a committed 3×3 Canmore DEM block with per-tile checksums;
+and the Alberta Canmore build fixture (bbox `-115.65,50.95,-115.05,51.35`). Unit and integration tests
+bind ephemeral ports; temporary archives go under the gitignored `tmp/` directory.
 
-`npm run test:e2e` runs the Playwright smoke test against a fixture manifest whose PMTiles archives are
-absent: three sources are unavailable and contours use the local DEM fixture. It checks the rendered
-map, the source panel and attribution, asserts a real contour tile, and rejects console errors, page
-errors, failed responses and external requests.
+`npm run test:e2e` runs the Playwright tests against a fixture manifest that provisions the committed
+POI archive under `tmp/e2e-pois/pois/`, leaving `routes` and `paths` unavailable and contours on the
+local DEM fixture. The suite checks the rendered map, source panel and attribution, a real contour
+tile and the Grassi Knob POI popup, and rejects console errors, page errors, failed responses and
+external requests.
 
 ## Documentation
 

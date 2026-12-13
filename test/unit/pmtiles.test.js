@@ -12,7 +12,7 @@ import { writeArchiveFile, writeSyntheticArchive } from '../helpers/archive.mjs'
 import { createOracle } from '../helpers/oracle.mjs';
 import { createTempDirectory, fixturePath, removeTempDirectory } from '../helpers/temp.mjs';
 
-const NON_EMPTY_TILE = { z: 12, x: 2167, y: 1454 };
+const NON_EMPTY_TILE = { z: 14, x: 2941, y: 5481 };
 const EMPTY_TILE = { z: 12, x: 0, y: 0 };
 const createdDirectories = [];
 
@@ -98,17 +98,16 @@ describe('PmtilesReader', () => {
   });
 
   it('reports the minimum zoom that actually contains tiles', () => {
-    expect(reader.getMinimumZoom()).toBe(8);
+    expect(reader.getMinimumZoom()).toBe(12);
   });
 
   it('matches the reference implementation for a spread of tiles', async () => {
     const tiles = [
-      [12, 2167, 1454],
-      [12, 2167, 1455],
-      [13, 4334, 2908],
-      [16, 34675, 23275],
-      [9, 272, 181],
       [12, 0, 0],
+      [13, 1471, 2739],
+      [13, 1466, 2735],
+      [14, 2941, 5481],
+      [15, 5883, 10962],
       [16, 0, 0],
     ];
 
@@ -131,7 +130,7 @@ describe('PmtilesReader', () => {
     const vectorTile = new VectorTile(new PbfReader(decompressTile(tile)));
 
     expect(Object.keys(vectorTile.layers)).toEqual(['outdoor_pois']);
-    expect(vectorTile.layers.outdoor_pois.length).toBe(29);
+    expect(vectorTile.layers.outdoor_pois.length).toBe(2);
   });
 
   it('normalises non-object metadata to an empty object', async () => {
@@ -190,7 +189,7 @@ describe('PmtilesReader', () => {
       const second = pending.open();
 
       expect(second).toBe(first);
-      await expect(pending.getTile(12, 2167, 1454)).rejects.toThrow(/not open/i);
+      await expect(pending.getTile(14, 2941, 5481)).rejects.toThrow(/not open/i);
 
       release();
       await first;
@@ -315,7 +314,7 @@ describe('zxyToTileId', () => {
       [6, 63, 63],
       [10, 512, 512],
       [14, 9000, 6000],
-      [16, 34675, 23275],
+      [16, 11766, 21925],
       [20, 524288, 349525],
       [26, 0, 67108863],
       [26, 67108863, 0],

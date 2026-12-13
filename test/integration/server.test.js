@@ -7,7 +7,7 @@ import { createApp } from '../../src/app.mjs';
 import { validateConfig } from '../../src/lib/config.mjs';
 import { createTempData } from '../helpers/temp.mjs';
 
-const NON_EMPTY_PATH = '/12/2167/1454.pbf';
+const NON_EMPTY_PATH = '/14/2941/5481.pbf';
 const EMPTY_PATH = '/12/0/0.pbf';
 const EXPOSE_HEADERS = 'ETag, Content-Length, Content-Encoding, Retry-After';
 
@@ -154,12 +154,12 @@ describe('tile server', () => {
       maxzoom: 16,
     });
     expect(body.attribution).toContain('OpenStreetMap');
-    expect(body.bounds).toEqual([10.48, 45.27, 11.78, 46.18]);
+    expect(body.bounds).toEqual([-115.65, 50.95, -115.05, 51.35]);
     expect(body.vector_layers).toEqual([
       {
         id: 'outdoor_pois',
         fields: { ele: 'String', kind: 'String', name: 'String' },
-        minzoom: 8,
+        minzoom: 12,
         maxzoom: 16,
       },
     ]);
@@ -175,7 +175,7 @@ describe('tile server', () => {
     expect(response.headers['content-encoding']).toBe('gzip');
     expect(response.headers['cache-control']).toBe('public, max-age=300');
     expect(response.headers.vary).toBe('accept-encoding');
-    expect(response.headers.etag).toBe('"build-current-12-2167-1454-gzip"');
+    expect(response.headers.etag).toBe('"build-current-14-2941-5481-gzip"');
     expect(Number(response.headers['content-length'])).toBe(response.body.length);
     expect(response.headers['access-control-expose-headers']).toBe(EXPOSE_HEADERS);
     expect(response.body.length).toBeGreaterThan(0);
@@ -192,7 +192,7 @@ describe('tile server', () => {
     expect(identityResponse.status).toBe(200);
     expect(identityResponse.headers['content-encoding']).toBeUndefined();
     expect(identityResponse.headers.vary).toBe('accept-encoding');
-    expect(identityResponse.headers.etag).toBe('"build-current-12-2167-1454-identity"');
+    expect(identityResponse.headers.etag).toBe('"build-current-14-2941-5481-identity"');
     expect(gunzipSync(gzipResponse.body).equals(identityResponse.body)).toBe(true);
   });
 
@@ -203,11 +203,11 @@ describe('tile server', () => {
 
     expect(current.status).toBe(200);
     expect(current.headers['cache-control']).toBe('public, max-age=31536000, immutable');
-    expect(current.headers.etag).toBe('"build-current-12-2167-1454-gzip"');
+    expect(current.headers.etag).toBe('"build-current-14-2941-5481-gzip"');
 
     expect(previous.status).toBe(200);
     expect(previous.headers['cache-control']).toBe('public, max-age=31536000, immutable');
-    expect(previous.headers.etag).toBe('"build-previous-12-2167-1454-gzip"');
+    expect(previous.headers.etag).toBe('"build-previous-14-2941-5481-gzip"');
     expect(previous.body.equals(current.body)).toBe(true);
   });
 
@@ -256,7 +256,7 @@ describe('tile server', () => {
     ['x out of range', '/pois/12/4096/0.pbf'],
     ['y out of range', '/pois/12/0/4096.pbf'],
     ['non-integer coordinate', '/pois/12/not-a-number/0.pbf'],
-    ['query string on a tile', '/pois/12/2167/1454.pbf?token=1'],
+    ['query string on a tile', '/pois/14/2941/5481.pbf?token=1'],
   ])('returns 400 for %s', async (_label, pathname) => {
     const response = await request(baseUrl, pathname);
 

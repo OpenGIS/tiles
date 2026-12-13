@@ -70,8 +70,10 @@ profile.
 - `npm run test:build` runs the end-to-end build suite from `test/fixtures/alberta-canmore.osm.pbf`
   into `tmp/build`. It needs Java 21+, osmium and the pmtiles CLI, and downloads the pinned
   Planetiler jar on first use.
-- `npm run test:e2e` runs Playwright. Contour unit and integration tests use the committed DEM
-  fixture under `test/fixtures/dem/` through a local test server; they must not call Mapterhorn.
+- `npm run test:e2e` runs Playwright. Before the tile server starts it provisions the committed POI
+  archive under `tmp/e2e-pois/pois/`; the `routes` and `paths` archives remain absent. Contour unit
+  and integration tests use the committed DEM fixture under `test/fixtures/dem/` through a local test
+  server; they must not call Mapterhorn.
 - Playwright starts its own tile server and Vite instance unless servers are already listening on the
   configured ports; CI never reuses them.
 - Run `npm test`, `npm run test:e2e` and `npm run format:check` before declaring a change complete.
@@ -79,7 +81,8 @@ profile.
 
 ## Fixtures
 
-- `test/fixtures/pois.pmtiles` — small POI archive with recorded SHA-256, provenance and ODbL licence.
+- `test/fixtures/pois.pmtiles` — Canmore POI archive rebuilt from the build fixture PBF, with
+  recorded SHA-256, provenance and ODbL licence.
 - `test/fixtures/dem/` — committed 3×3 zoom 12 Mapterhorn DEM block with per-tile checksums.
 - `test/fixtures/alberta-canmore.osm.pbf` — build fixture for the POI, routes and paths profiles,
   bbox `-115.65,50.95,-115.05,51.35`, with provenance in `alberta-canmore.manifest.json`.
@@ -91,8 +94,8 @@ profile.
 - `npm run dev:server` starts only the tile server on `127.0.0.1:11010`.
 - `npm run dev:harness` starts only Vite on `127.0.0.1:11011`.
 - The harness exposes `pois`, `routes`, `paths` and `contours`. The PMTiles sources need archives
-  under `data/`; contours follow the active manifest's `demUrl`. The Playwright fixture uses the
-  committed DEM block served by the Vite `/dem` plugin.
+  under `data/`; contours follow the active manifest's `demUrl`. The Playwright fixture provisions the
+  committed POI archive and uses the committed DEM block served by the Vite `/dem` plugin.
 
 ## Ports
 

@@ -18,7 +18,7 @@ const PATH_COLOURS = {
   lwn: '#6b8e23',
 };
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   return String(value).replace(
     /[&<>"']/g,
     (character) =>

@@ -9,7 +9,7 @@
       "attribution": [
         { "title": "OpenStreetMap", "href": "https://www.openstreetmap.org/copyright" }
       ],
-      "archiveDir": "test/fixtures/empty/pois",
+      "archiveDir": "tmp/e2e-pois/pois",
       "minzoom": 12,
       "maxzoom": 16
     },

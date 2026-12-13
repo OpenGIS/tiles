@@ -672,8 +672,8 @@ ordered backlog. Commands below use `ogis` as shorthand for `node bin/ogis.mjs`.
     four-source panel for `pois`, `routes`, `paths` and `contours`. It proxies API routes to the tile
     server and is covered by Playwright.
   - The harness is not deployed and is not part of the server process. It is offline and
-    deterministic in the browser test; the Playwright fixture uses a local DEM block and absent
-    PMTiles archives.
+    deterministic in the browser test; the Playwright fixture provisions the committed Canmore POI
+    archive and uses a local DEM block, while the `routes` and `paths` archives stay absent.
   - The server exposes `/sources`, `/<source>.json` TileJSON and tile routes with absolute tile URLs
     and `Access-Control-Allow-Origin: *`. There is no search, accounts, saved state, analytics or
     responsive product UI.

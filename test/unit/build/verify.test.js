@@ -102,7 +102,7 @@ describe('decodeSampleTile', () => {
   it('decodes the fixture POI layer and the configured attributes', async () => {
     const sample = await decodeSampleTile({
       archivePath: fixtureArchive,
-      sample: { z: 12, x: 2167, y: 1454 },
+      sample: { z: 14, x: 2941, y: 5481 },
       verification: {
         layer: 'outdoor_pois',
         requiredAttributes: ['kind', 'name'],
@@ -118,7 +118,7 @@ describe('decodeSampleTile', () => {
     await expect(
       decodeSampleTile({
         archivePath: fixtureArchive,
-        sample: { z: 12, x: 2167, y: 1454 },
+        sample: { z: 14, x: 2941, y: 5481 },
         verification: {
           layer: 'outdoor_pois',
           requiredAttributes: ['kind', 'not_a_real_attribute'],
@@ -130,7 +130,7 @@ describe('decodeSampleTile', () => {
   it('accepts the configured point geometry', async () => {
     const sample = await decodeSampleTile({
       archivePath: fixtureArchive,
-      sample: { z: 12, x: 2167, y: 1454 },
+      sample: { z: 14, x: 2941, y: 5481 },
       verification: {
         layer: 'outdoor_pois',
         geometry: 'point',
@@ -145,7 +145,7 @@ describe('decodeSampleTile', () => {
     await expect(
       decodeSampleTile({
         archivePath: fixtureArchive,
-        sample: { z: 12, x: 2167, y: 1454 },
+        sample: { z: 14, x: 2941, y: 5481 },
         verification: {
           layer: 'outdoor_pois',
           geometry: 'line',

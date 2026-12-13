@@ -37,7 +37,7 @@ async function listen(app) {
 function startHangingRequest(baseUrl) {
   return new Promise((resolve) => {
     const request = httpRequest(
-      new URL('/pois/12/2167/1454.pbf', baseUrl),
+      new URL('/pois/14/2941/5481.pbf', baseUrl),
       { headers: { connection: 'close' } },
       (response) => {
         response.resume();

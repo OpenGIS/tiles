@@ -18,6 +18,14 @@ body {
   inset: 0;
 }
 
+.maplibregl-popup-content {
+  color: #1b1b1b;
+}
+
+.maplibregl-popup-close-button {
+  color: #1b1b1b;
+}
+
 .panel {
   position: absolute;
   top: 0.75rem;

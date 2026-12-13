@@ -1,33 +1,33 @@
 {
   "filename": "pois.pmtiles",
-  "sha256": "0886c8be9d7c43fa646a5f1315c21fd14a4711f040b0d1146db9696b6a87cb19",
-  "bytes": 4527820,
+  "sha256": "adaf6e3033ae7890d4d59c7ead96cd67ebff9ea85e175d2ad42d0890c2db4736",
+  "bytes": 238169,
   "provenance": {
-    "description": "v1 outdoor POIs development extract, Italy",
-    "upstream": "Geofabrik Italy OpenStreetMap extract (https://download.geofabrik.de/europe/italy.html)",
-    "extractDate": "2026-07-28",
-    "extractDateSource": "planetiler:osm:osmosisreplicationtime",
-    "generatedAt": "unknown",
+    "description": "v1 outdoor POIs development extract, Canmore–Banff, Alberta, clipped from the Geofabrik Alberta extract",
+    "upstream": "Geofabrik Alberta OpenStreetMap extract (https://download.geofabrik.de/north-america/canada/alberta.html)",
+    "extractDate": "2026-10-29",
+    "extractDateSource": "test/fixtures/alberta-canmore.manifest.json",
+    "generatedAt": "2026-12-13T01:09:40.699Z",
     "generator": "Planetiler 0.10.2",
-    "generationCommand": "Not recorded in the archived extract metadata. Planetiler build metadata reports 2026-03-28T14:35:36.815Z, which predates the recorded extract and is not treated as a reliable generation date.",
+    "generationCommand": "PATH=\"/opt/homebrew/opt/openjdk@21/bin:$PATH\" node bin/ogis.mjs build --fixture=test/fixtures/alberta-canmore.osm.pbf --only=pois --output-dir=tmp/build-pois",
     "licence": "ODbL-1.0",
     "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
   },
   "archive": {
     "specVersion": 3,
-    "minZoom": 0,
+    "minZoom": 12,
     "maxZoom": 16
   },
   "metadata": {
     "name": "Outdoor POIs",
     "version": "1.0.0",
     "metadataZoomRange": {
-      "minzoom": 8,
+      "minzoom": 12,
       "maxzoom": 16
     }
   },
   "knownTiles": {
-    "nonEmpty": { "z": 12, "x": 2167, "y": 1454, "layer": "outdoor_pois", "features": 29 },
+    "nonEmpty": { "z": 14, "x": 2941, "y": 5481, "layer": "outdoor_pois", "features": 2 },
     "empty": { "z": 12, "x": 0, "y": 0 }
   }
 }

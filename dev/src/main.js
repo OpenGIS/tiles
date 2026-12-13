@@ -4,6 +4,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Protocol } from 'pmtiles';
 
 import { addLayers, formatAttribution, removeLayers } from './layers.js';
+import { bindPoiPopups } from './popup.js';
 
 const KNOWN_SOURCE_LAYERS = {
   pois: 'outdoor_pois',
@@ -229,6 +230,8 @@ async function start() {
   });
 
   map.addControl(new NavigationControl(), 'top-left');
+
+  bindPoiPopups(map);
 
   map.on('idle', () => {
     document.body.dataset.mapReady = 'true';

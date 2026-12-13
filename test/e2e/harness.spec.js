@@ -88,12 +88,13 @@ test('renders the offline basemap harness', async ({ page }, testInfo) => {
   await expect(page.locator('[data-source="paths"]')).toBeVisible();
   await expect(page.locator('[data-source="contours"]')).toBeVisible();
 
-  await expect(page.locator('[aria-label="Outdoor POIs: unavailable"]')).toBeVisible();
+  await expect(page.locator('[aria-label="Outdoor POIs: available"]')).toBeVisible();
   await expect(page.locator('[aria-label="Outdoor routes: unavailable"]')).toBeVisible();
   await expect(page.locator('[aria-label="Outdoor paths: unavailable"]')).toBeVisible();
   await expect(page.locator('[aria-label="Terrain contours: available"]')).toBeVisible();
 
-  await expect(page.locator('[data-source="pois"]')).toBeDisabled();
+  await expect(page.locator('[data-source="pois"]')).toBeEnabled();
+  await expect(page.locator('[data-source="pois"]')).not.toBeChecked();
   await expect(page.locator('[data-source="routes"]')).toBeDisabled();
   await expect(page.locator('[data-source="paths"]')).toBeDisabled();
   await expect(page.locator('[data-source="contours"]')).toBeChecked();
